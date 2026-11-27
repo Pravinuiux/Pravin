@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --neon:#a78bfa;
+    --neon2:#38bdf8;
+    --neon3:#f472b6;
+    --bg:#070b14;
+    --bg2:#0d1220;
+    --bg3:#111827;
+    --glass:rgba(255,255,255,0.04);
+    --glass-border:rgba(167,139,250,0.18);
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --white:#fff;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  /* ── background grid ── */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(167,139,250,0.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(167,139,250,0.04) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ── nav ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 40px;height:60px;
+    background:rgba(7,11,20,0.85);
+    border-bottom:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);
+  }
+  .nav-logo{
+    font-family:'Space Mono',monospace;
+    font-size:16px;color:var(--neon);
+    letter-spacing:2px;font-weight:700;
+  }
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;
+    font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--neon);}
+
+  /* ── sections ── */
+  section{
+    position:relative;z-index:1;
+    padding:90px 40px 60px;
+    max-width:1000px;margin:0 auto;
+  }
+  section:first-of-type{padding-top:120px;}
+
+  /* ── section label ── */
+  .sec-label{
+    font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:3px;
+    color:var(--neon);text-transform:uppercase;
+    margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-label::after{
+    content:'';flex:1;height:1px;
+    background:linear-gradient(90deg,var(--neon),transparent);
+    opacity:.4;
+  }
+  .sec-title{
+    font-size:32px;font-weight:700;
+    color:var(--white);line-height:1.2;
+    margin-bottom:40px;
+  }
+
+  /* ── glass card ── */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    backdrop-filter:blur(8px);
+    padding:28px;
+  }
+
+  /* ── HERO ── */
+  #hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    justify-content:center;
+    padding-top:80px;
+  }
+  .hero-eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:3px;
+    color:var(--neon2);text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero-name{
+    font-size:clamp(48px,8vw,80px);
+    font-weight:700;line-height:1.05;
+    color:var(--white);
+    margin-bottom:12px;
+  }
+  .hero-name span{
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-role{
+    font-size:20px;color:var(--muted);
+    margin-bottom:28px;font-weight:400;
+  }
+  .hero-bio{
+    max-width:560px;color:var(--muted);
+    font-size:15px;line-height:1.8;
+    margin-bottom:36px;
+  }
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    padding:11px 28px;border-radius:8px;
+    background:var(--neon);color:#1a0f40;
+    font-weight:600;font-size:14px;
+    text-decoration:none;border:none;cursor:pointer;
+    letter-spacing:.5px;transition:opacity .2s,transform .15s;
+  }
+  .btn-primary:hover{opacity:.85;transform:translateY(-1px);}
+  .btn-outline{
+    padding:11px 28px;border-radius:8px;
+    border:1px solid var(--glass-border);
+    color:var(--text);font-weight:500;font-size:14px;
+    text-decoration:none;cursor:pointer;
+    background:transparent;letter-spacing:.5px;
+    transition:border-color .2s,transform .15s;
+  }
+  .btn-outline:hover{border-color:var(--neon);transform:translateY(-1px);}
+
+  .hero-stats{
+    display:flex;gap:36px;margin-top:48px;
+    flex-wrap:wrap;
+  }
+  .stat{border-left:2px solid var(--neon);padding-left:14px;}
+  .stat-num{font-size:28px;font-weight:700;color:var(--white);}
+  .stat-label{font-size:12px;color:var(--muted);letter-spacing:1px;}
+
+  /* ── EXPERIENCE ── */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .tl-item{
+    display:grid;grid-template-columns:140px 1px 1fr;
+    gap:0 24px;
+  }
+  .tl-date{
+    text-align:right;
+    font-family:'Space Mono',monospace;
+    font-size:11px;color:var(--muted);
+    padding-top:6px;line-height:1.5;
+  }
+  .tl-line{
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .tl-dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--neon);flex-shrink:0;
+    box-shadow:0 0 8px var(--neon);
+    margin-top:4px;
+  }
+  .tl-dot.active{
+    background:var(--neon2);
+    box-shadow:0 0 12px var(--neon2);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 8px var(--neon2);}50%{box-shadow:0 0 18px var(--neon2),0 0 30px rgba(56,189,248,.3));}}
+  .tl-connector{width:1px;flex:1;background:var(--glass-border);min-height:20px;}
+  .tl-content{padding:0 0 36px 0;}
+  .tl-company{
+    font-size:18px;font-weight:600;
+    color:var(--white);margin-bottom:3px;
+  }
+  .tl-role{font-size:13px;color:var(--neon);margin-bottom:10px;font-family:'Space Mono',monospace;}
+  .tl-badge{
+    display:inline-block;padding:2px 10px;
+    border-radius:20px;font-size:11px;font-weight:600;
+    background:rgba(56,189,248,.12);color:var(--neon2);
+    border:1px solid rgba(56,189,248,.25);
+    margin-bottom:10px;letter-spacing:.5px;
+  }
+  .tl-bullets{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .tl-bullets li{
+    font-size:14px;color:var(--muted);
+    padding-left:16px;position:relative;
+  }
+  .tl-bullets li::before{
+    content:'▸';position:absolute;left:0;
+    color:var(--neon);font-size:12px;
+  }
+
+  /* ── PROJECTS ── */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+  }
+  .proj-card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    overflow:hidden;
+    transition:border-color .25s,transform .2s;
+    cursor:default;
+  }
+  .proj-card:hover{
+    border-color:var(--neon);
+    transform:translateY(-3px);
+  }
+  .proj-thumb{
+    height:140px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;
+    position:relative;overflow:hidden;
+  }
+  .proj-thumb-1{background:linear-gradient(135deg,#1a0533,#2d1b69);}
+  .proj-thumb-2{background:linear-gradient(135deg,#0c1a2e,#1a3a5c);}
+  .proj-thumb-3{background:linear-gradient(135deg,#1a0a1a,#3d1055);}
+  .proj-thumb-4{background:linear-gradient(135deg,#0a1a1a,#0d3d3d);}
+  .proj-thumb-icon{font-size:48px;opacity:.9;}
+  .proj-body{padding:20px;}
+  .proj-name{font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px;}
+  .proj-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{
+    padding:3px 10px;border-radius:20px;font-size:11px;
+    background:rgba(167,139,250,.1);
+    color:var(--neon);border:1px solid rgba(167,139,250,.2);
+    font-family:'Space Mono',monospace;
+  }
+
+  /* ── SKILLS ── */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .skill-group-title{
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--neon2);font-family:'Space Mono',monospace;
+    margin-bottom:18px;
+  }
+  .skill-row{margin-bottom:16px;}
+  .skill-name-row{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .skill-name{font-size:13px;color:var(--text);}
+  .skill-pct{font-size:12px;color:var(--neon);font-family:'Space Mono',monospace;}
+  .skill-track{
+    height:4px;background:rgba(255,255,255,.07);
+    border-radius:4px;overflow:hidden;
+  }
+  .skill-fill{
+    height:100%;border-radius:4px;
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+
+  .tools-grid{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;
+  }
+  .tool-pill{
+    padding:7px 16px;border-radius:8px;
+    border:1px solid var(--glass-border);
+    background:var(--glass);
+    font-size:13px;color:var(--text);
+    font-family:'Space Mono',monospace;
+    transition:border-color .2s,color .2s;
+  }
+  .tool-pill:hover{border-color:var(--neon);color:var(--neon);}
+
+  /* ── CONTACT ── */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .contact-info{display:flex;flex-direction:column;gap:18px;}
+  .contact-item{display:flex;align-items:center;gap:14px;}
+  .contact-icon{
+    width:40px;height:40px;border-radius:10px;
+    background:rgba(167,139,250,.1);
+    border:1px solid var(--glass-border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex-shrink:0;
+  }
+  .contact-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+  .contact-value{font-size:14px;color:var(--text);}
+
+  .contact-form{display:flex;flex-direction:column;gap:14px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-label{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+  .form-input{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--glass-border);
+    border-radius:8px;
+    padding:10px 14px;
+    color:var(--text);font-size:14px;
+    font-family:'Space Grotesk',sans-serif;
+    outline:none;transition:border-color .2s;
+  }
+  .form-input:focus{border-color:var(--neon);}
+  textarea.form-input{resize:vertical;min-height:90px;}
+  .form-btn{
+    padding:12px;border-radius:8px;
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    border:none;color:#0d1120;
+    font-weight:700;font-size:14px;
+    font-family:'Space Grotesk',sans-serif;
+    cursor:pointer;letter-spacing:.5px;
+    transition:opacity .2s,transform .15s;
+  }
+  .form-btn:hover{opacity:.88;transform:translateY(-1px);}
+
+  /* ── footer ── */
+  footer{
+    position:relative;z-index:1;
+    text-align:center;padding:28px 40px;
+    border-top:1px solid var(--glass-border);
+    color:var(--muted);font-size:13px;
+  }
+  footer span{color:var(--neon);}
+
+  @media(max-width:680px){
+    nav{padding:0 20px;}
+    .nav-links{gap:16px;}
+    section{padding:80px 20px 40px;}
+    .skills-wrap,.contact-wrap{grid-template-columns:1fr;}
+    .tl-item{grid-template-columns:80px 1px 1fr;}
+    .tl-date{font-size:10px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PN</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="hero-eyebrow">Available for freelance &amp; full-time</div>
+  <h1 class="hero-name">Pravin <span>N</span></h1>
+  <p class="hero-role">UI/UX Designer &amp; Visual Designer</p>
+  <p class="hero-bio">
+    Crafting immersive brand experiences, motion graphics, and AI-driven visuals
+    across ed-tech, digital media, and fashion. I turn ideas into identities that
+    people remember.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Tools Mastered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Ideas Shipped</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ════════════════════════════════════════════════ -->
+<section id="experience">
+  <div class="sec-label">Career</div>
+  <h2 class="sec-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">Jun 2026<br>Present</div>
+      <div class="tl-line">
+        <div class="tl-dot active"></div>
+        <div class="tl-connector"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-company">Inti Fashion</div>
+        <div class="tl-role">Graphic Designer</div>
+        <span class="tl-badge">Currently Here</span>
+        <ul class="tl-bullets">
+          <li>Creating visual assets for fashion campaigns and brand identity</li>
+          <li>Designing digital and print collaterals for seasonal collections</li>
+          <li>Collaborating with the marketing team on social media content strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Mar 2026<br>Jun 2026</div>
+      <div class="tl-line">
+        <div class="tl-dot"></div>
+        <div class="tl-connector"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-company">Pixamate</div>
+        <div class="tl-role">Graphic Designer</div>
+        <ul class="tl-bullets">
+          <li>Produced creative graphics for digital marketing and branding projects</li>
+          <li>Designed motion graphics and short-form video content for social platforms</li>
+          <li>Delivered visual solutions aligned with diverse client brand guidelines</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Feb 2024<br>Mar 2026</div>
+      <div class="tl-line">
+        <div class="tl-dot"></div>
+        <div class="tl-connector" style="display:none;"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-company">Babyama Edu Tech</div>
+        <div class="tl-role">Graphic Designer</div>
+        <ul class="tl-bullets">
+          <li>Led visual design for Babyama Nest kindergarten website on Wix Studio</li>
+          <li>Developed digital campaigns and social media designs for educational products</li>
+          <li>Integrated AI generative tools (DALL·E, Ideogram) into daily design workflow</li>
+          <li>Created UI/UX prototypes in Figma for educational web platforms</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══════════════════════════════════════════════════ -->
+<section id="projects">
+  <div class="sec-label">Work</div>
+  <h2 class="sec-title">Selected Projects</h2>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-1">
+        <div style="font-size:52px;">🌱</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Babyama Nest — Website</div>
+        <div class="proj-desc">Full kindergarten website design and development. UX research, wireframing, and complete visual identity.</div>
+        <div class="proj-tags">
+          <span class="tag">Wix Studio</span><span class="tag">Figma</span><span class="tag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-2">
+        <div style="font-size:52px;">📱</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Digital Campaigns</div>
+        <div class="proj-desc">End-to-end social media campaigns for Instagram, Facebook, and LinkedIn across multiple brands.</div>
+        <div class="proj-tags">
+          <span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">Social</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-3">
+        <div style="font-size:52px;">🤖</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">AI-Driven Content</div>
+        <div class="proj-desc">AI-assisted visuals and short video content using Runway, DALL·E, Sora and Kling for marketing campaigns.</div>
+        <div class="proj-tags">
+          <span class="tag">Runway</span><span class="tag">DALL·E</span><span class="tag">Sora</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-4">
+        <div style="font-size:52px;">👗</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Inti Fashion — Brand</div>
+        <div class="proj-desc">Seasonal lookbooks, campaign visuals, and digital assets for a contemporary fashion brand identity.</div>
+        <div class="proj-tags">
+          <span class="tag">Illustrator</span><span class="tag">InDesign</span><span class="tag">Branding</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-4">
+        <div style="font-size:52px;">💰</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Money Growth</div>
+        <div class="proj-desc">Personal money management application with AI-driven features and intuitive user interface.</div>
+        <div class="proj-tags">
+          <span class="tag">Figma</span><span class="tag">VS Code</span><span class="tag">ReactNative</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SKILLS ════════════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="sec-label">Expertise</div>
+  <h2 class="sec-title">Skills &amp; Tools</h2>
+  <div class="skills-wrap">
+    <div>
+      <div class="skill-group-title">Design Skills</div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Graphic Design</span><span class="skill-pct">92%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">UI/UX Design</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Brand Identity</span><span class="skill-pct">88%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Typography</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Creative Skills</div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Motion Graphics</span><span class="skill-pct">78%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">AI-Driven Design</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Social Media Design</span><span class="skill-pct">92%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name-row"><span class="skill-name">Video Editing</span><span class="skill-pct">75%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tools-grid" style="margin-top:36px;">
+    <div class="skill-group-title" style="width:100%;margin-bottom:0;">Tools &amp; Platforms</div>
+    <span class="tool-pill">Illustrator</span>
+    <span class="tool-pill">Photoshop</span>
+    <span class="tool-pill">Figma</span>
+    <span class="tool-pill">Premiere Pro</span>
+    <span class="tool-pill">Wix Studio</span>
+    <span class="tool-pill">Runway</span>
+    <span class="tool-pill">DALL·E</span>
+    <span class="tool-pill">Ideogram</span>
+    <span class="tool-pill">Google AI Studio</span>
+    <span class="tool-pill">Sora</span>
+    <span class="tool-pill">Kling</span>
+    <span class="tool-pill">Google Veo</span>
+    <span class="tool-pill">GPTs</span>
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="sec-label">Let's Talk</div>
+  <h2 class="sec-title">Get in Touch</h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:10px;">
+        Open to freelance projects, full-time roles, and creative collabs.
+        Drop a message and I'll get back to you within 24 hours.
+      </p>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">pravinnataraj0@email.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Coimbatore, Tamil Nadu, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🔗</div>
+        <div>
+          <div class="contact-label">Portfolio</div>
+          <div class="contact-value">https://www.behance.net/gallery/238524741/Graphic-UIUX-AI-Portfolio-2025</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 9994593273</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form glass">
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" type="text" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="form-btn" onclick="sendPrompt('I want to contact Pravin about a design project')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built with care — <span>Pravin N</span> &copy; 2026
+</footer>
+
+<script>
+  const fills = document.querySelectorAll('.skill-fill');
+  const animate = () => fills.forEach(el => { el.style.width = el.dataset.w + '%'; });
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ animate(); obs.disconnect(); } });
+    },{threshold:.3});
+    const sec = document.getElementById('skills');
+    if(sec) obs.observe(sec);
+  } else { setTimeout(animate, 600); }
+</script>
+</body>
+</html>
